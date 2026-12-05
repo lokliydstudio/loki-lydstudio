@@ -9,12 +9,15 @@ function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), "utf8");
 }
 
-test("homepages use the concise Loki Lydstudio hero heading", () => {
-  for (const relativePath of ["index.html", "en/index.html"]) {
-    const html = read(relativePath);
-    assert.match(html, /<h1 class="section-title hero-title">LOKI LYDSTUDIO<\/h1>/);
-    assert.doesNotMatch(html, /WELCOME TO LOKI LYDSTUDIO|VELKOMMEN TIL LOKI LYDSTUDIO/);
-  }
+test("homepages welcome visitors to Loki Lydstudio in their selected language", () => {
+  assert.match(
+    read("index.html"),
+    /<h1 class="section-title hero-title">VELKOMMEN TIL LOKI LYDSTUDIO<\/h1>/,
+  );
+  assert.match(
+    read("en/index.html"),
+    /<h1 class="section-title hero-title">WELCOME TO LOKI LYDSTUDIO<\/h1>/,
+  );
 });
 
 test("homepage shortcuts have one responsive professional action group", () => {
@@ -29,4 +32,7 @@ test("homepage shortcuts have one responsive professional action group", () => {
   assert.match(css, /#home \.hero-actions \.btn-scroll/);
   assert.match(css, /#home \.hero-actions \.btn-scroll\s*\{[^}]*min-height: 46px/s);
   assert.match(css, /#home \.hero-actions \.btn-scroll\s*\{[^}]*width: 100%/s);
+  assert.match(css, /@keyframes hero-reveal/);
+  assert.match(css, /filter: blur\(7px\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
 });

@@ -195,6 +195,34 @@ img {
     letter-spacing: 12px;
 }
 
+#home .hero-title,
+#home .section-subtitle,
+#home .hero-actions {
+    animation: hero-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#home .section-subtitle {
+    animation-delay: 90ms;
+}
+
+#home .hero-actions {
+    animation-delay: 170ms;
+}
+
+@keyframes hero-reveal {
+    from {
+        opacity: 0;
+        filter: blur(7px);
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
 .section-subtitle {
     font-family: var(--font-body);
     font-size: clamp(13px, 1.6vw, 16px);
@@ -677,5 +705,13 @@ img {
 
     .stat-number {
         font-size: 34px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #home .hero-title,
+    #home .section-subtitle,
+    #home .hero-actions {
+        animation: none;
     }
 }
