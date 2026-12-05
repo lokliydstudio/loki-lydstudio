@@ -44,6 +44,8 @@ test("broader community profiles are described without exposing the private tena
 
 test("team layout has responsive founder cards and stable portraits", () => {
   const css = read("team.css");
+  assert.match(css, /--team-accent: #ffffff/);
+  assert.doesNotMatch(css, /#d9ff53/i);
   assert.match(css, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(css, /aspect-ratio: 5 \/ 4/);
   assert.match(css, /@media \(max-width: 768px\)/);
