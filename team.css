@@ -109,7 +109,6 @@ body.team-page {
     min-width: 0;
     overflow: hidden;
     border: 1px solid var(--team-line);
-    border-radius: 18px;
     background: var(--team-panel);
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.36);
     backdrop-filter: blur(10px);
