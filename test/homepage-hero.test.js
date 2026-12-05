@@ -33,6 +33,9 @@ test("homepage shortcuts have one responsive professional action group", () => {
   assert.match(css, /#home \.hero-actions \.btn-scroll\s*\{[^}]*min-height: 46px/s);
   assert.match(css, /#home \.hero-actions \.btn-scroll\s*\{[^}]*width: 100%/s);
   assert.match(css, /@keyframes hero-reveal/);
+  assert.match(css, /#home \.hero-title\s*\{[^}]*animation: hero-reveal 1100ms/s);
+  assert.doesNotMatch(css, /#home \.section-subtitle\s*,/);
+  assert.doesNotMatch(css, /#home \.hero-actions\s*\{[^}]*animation: hero-reveal/s);
   assert.match(css, /filter: blur\(7px\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
 });

@@ -195,18 +195,8 @@ img {
     letter-spacing: 12px;
 }
 
-#home .hero-title,
-#home .section-subtitle,
-#home .hero-actions {
-    animation: hero-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-#home .section-subtitle {
-    animation-delay: 90ms;
-}
-
-#home .hero-actions {
-    animation-delay: 170ms;
+#home .hero-title {
+    animation: hero-reveal 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes hero-reveal {
@@ -709,9 +699,7 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #home .hero-title,
-    #home .section-subtitle,
-    #home .hero-actions {
+    #home .hero-title {
         animation: none;
     }
 }
