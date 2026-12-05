@@ -238,6 +238,55 @@ img {
     border-color: var(--white);
 }
 
+/* --- Homepage hero actions --- */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+#home .hero-actions .btn-scroll {
+    display: inline-flex;
+    min-width: 158px;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 24px;
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(8, 8, 8, 0.38);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2.2px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+#home .hero-actions .hero-action-primary {
+    border-color: var(--white);
+    background: var(--white);
+    color: #111;
+}
+
+#home .hero-actions .btn-scroll:hover,
+#home .hero-actions .btn-scroll:focus-visible {
+    border-color: var(--white);
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--white);
+}
+
+#home .hero-actions .hero-action-primary:hover,
+#home .hero-actions .hero-action-primary:focus-visible {
+    background: rgba(255, 255, 255, 0.86);
+    color: #111;
+}
+
+#home .hero-actions .btn-scroll:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 3px;
+}
+
 /* --- About Columns --- */
 #about .section-content {
     max-width: 1100px;
@@ -611,6 +660,15 @@ img {
 
     .section-title {
         letter-spacing: 3px;
+    }
+
+    .hero-actions {
+        width: min(100%, 320px);
+        margin-inline: auto;
+    }
+
+    #home .hero-actions .btn-scroll {
+        width: 100%;
     }
 
     .content-block p {
