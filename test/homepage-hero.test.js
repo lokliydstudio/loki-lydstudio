@@ -18,6 +18,7 @@ test("homepages welcome visitors to Loki Lydstudio in their selected language", 
     read("en/index.html"),
     /<h1 class="section-title hero-title">WELCOME TO LOKI LYDSTUDIO<\/h1>/,
   );
+  assert.doesNotMatch(read("en/index.html"), /<li><a href="#gallery">WORK<\/a><\/li>/);
 });
 
 test("homepage shortcuts have one responsive professional action group", () => {
