@@ -30,8 +30,15 @@ test("team pages present the confirmed founders in both languages", () => {
 });
 
 test("homepages link to the localized team pages", () => {
-  assert.match(read("index.html"), /href="\/folk\.html">FOLKA VÅRE<\/a>/);
+  assert.match(read("index.html"), /href="\/folk\.html">TEAM<\/a>/);
   assert.match(read("en/index.html"), /href="\/en\/team\.html">TEAM<\/a>/);
+});
+
+test("the Norwegian team page uses the concise Team label", () => {
+  const norwegian = read("folk.html");
+  assert.match(norwegian, /<title>Team \| Loki Lydstudio<\/title>/);
+  assert.match(norwegian, /<h1>Team<\/h1>/);
+  assert.doesNotMatch(norwegian, /Folka våre/i);
 });
 
 test("broader community profiles are described without exposing the private tenant register", () => {
