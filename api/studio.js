@@ -55,7 +55,7 @@ const {
   sanitizeUserProfile,
 } = require("../lib/crm-user-profiles");
 const { prospectSyncHandler, prospectsHandler } = require("../lib/crm-prospect-handler");
-const { sanitizePayment, sanitizeRoomKeys, sanitizeTenant, seedRentalItems, splitRentalItems } = require("../lib/crm-rentals");
+const { sanitizePayment, sanitizeRoomKeys, sanitizeTenant, seedRentalItems, splitRentalItems, unlinkDuplicateTenantIds } = require("../lib/crm-rentals");
 const { isConfigured, mutateCollection, readCollection, writeCollection } = require("../lib/crm-store");
 const tenantBookingHandler = require("../lib/tenant-booking-handler");
 const { removeCompletedTasks, sanitizeGoal, sanitizeNote, sanitizeTask } = require("../lib/crm-workspace");
@@ -1056,6 +1056,12 @@ async function rentalsHandler(req, res) {
   const user = requireUser(req, res);
   if (!user) return;
   let items = await readCollection("rentals");
+
+  const duplicateRepair = unlinkDuplicateTenantIds(items, user.email);
+  if (duplicateRepair.changed) {
+    items = duplicateRepair.items;
+    await writeCollection("rentals", items);
+  }
 
   if (req.method === "GET") {
     if (!items.length) {

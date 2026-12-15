@@ -34,7 +34,7 @@ const { apnsBearerToken, sanitizeNativeDevice } = require("../lib/crm-native-pus
 const { createProjectExport, planProjectDeletion } = require("../lib/crm-project-export");
 const { projectImagePathname, publicProjectImage, sanitizeProjectImage } = require("../lib/crm-project-images");
 const { parseSpotifyUrl, projectHourBudget, sanitizePatch, sanitizeProject, sanitizeSpotifyReferences, sanitizeTimeEntries, totalProjectHours } = require("../lib/crm-projects");
-const { cleanContractPath, cleanJottacloudUrl, paymentId, sanitizePayment, sanitizeRoomKeys, sanitizeTenant, seedRentalItems, splitRentalItems } = require("../lib/crm-rentals");
+const { cleanContractPath, cleanJottacloudUrl, paymentId, sanitizePayment, sanitizeRoomKeys, sanitizeTenant, seedRentalItems, splitRentalItems, unlinkDuplicateTenantIds } = require("../lib/crm-rentals");
 const { cleanUrl, discoveryModel, mergeProspects, prospectKey, prospectScore, sanitizeProspect } = require("../lib/crm-prospects");
 const { decodeXlsxBase64, fikenContactsFromRows } = require("../lib/fiken-contact-import");
 const { publicSummary } = require("../lib/crm-prospect-handler");
@@ -1764,20 +1764,42 @@ test("internal savings goals calculate bounded progress", () => {
   assert.equal(sanitizeGoal({ title: "" }), null);
 });
 
-test("rental register seeds the 11 active workbook agreements and exact room totals", () => {
+test("rental register seeds separate Oskar and Oliver agreements and exact room totals", () => {
   const seeded = seedRentalItems("leon@lokilyd.no");
   const data = splitRentalItems(seeded);
-  assert.equal(data.tenants.length, 11);
+  assert.equal(data.tenants.length, 12);
   assert.equal(data.rooms.length, 3);
   assert.equal(data.payments.length, 0);
   assert.equal(data.tenants.filter((tenant) => tenant.active).reduce((sum, tenant) => sum + tenant.monthlyRent, 0), 31_967);
   assert.equal(data.tenants.filter((tenant) => tenant.room === "Studio B").reduce((sum, tenant) => sum + tenant.monthlyRent, 0), 6_000);
   assert.equal(data.tenants.filter((tenant) => tenant.room === "Studio C").reduce((sum, tenant) => sum + tenant.monthlyRent, 0), 14_000);
   assert.equal(data.tenants.filter((tenant) => tenant.room === "Studio D").reduce((sum, tenant) => sum + tenant.monthlyRent, 0), 11_967);
-  assert.equal(data.tenants.filter((tenant) => tenant.name === "Oskar / Oliver").length, 1);
+  assert.equal(data.tenants.filter((tenant) => tenant.name === "Oskar").length, 1);
+  assert.equal(data.tenants.filter((tenant) => tenant.name === "Oliver").length, 1);
+  assert.notEqual(data.tenants.find((tenant) => tenant.name === "Oskar").id, data.tenants.find((tenant) => tenant.name === "Oliver").id);
   assert.equal(data.rooms.every((room) => room.issuedKeys === 0), true);
   assert.equal(JSON.stringify(seeded).includes("Daniel"), false);
   assert.equal(JSON.stringify(seeded).includes("Frydenbølien 19"), false);
+});
+
+test("duplicate rental tenant IDs are unlinked without losing payment history", () => {
+  const sharedId = "tenant-oskar-oliver";
+  const paid = sanitizePayment({ tenantId: sharedId, year: 2026, month: 11, paid: true, paidAt: "2026-11-03" }, {}, "leon@lokilyd.no");
+  const items = [
+    { ...sanitizeTenant({ id: sharedId, name: "Oskar", room: "Studio C", monthlyRent: 3500 }, {}, "leon@lokilyd.no"), kind: "tenant" },
+    { ...sanitizeTenant({ id: sharedId, name: "Oliver", room: "Studio C", monthlyRent: 3500 }, {}, "leon@lokilyd.no"), kind: "tenant" },
+    { ...paid, kind: "payment" },
+  ];
+  const repair = unlinkDuplicateTenantIds(items, "leon@lokilyd.no");
+  const data = splitRentalItems(repair.items);
+  const oskar = data.tenants.find((tenant) => tenant.name === "Oskar");
+  const oliver = data.tenants.find((tenant) => tenant.name === "Oliver");
+  assert.equal(repair.changed, true);
+  assert.notEqual(oskar.id, oliver.id);
+  assert.equal(data.payments.filter((payment) => payment.year === 2026 && payment.month === 11).length, 2);
+  assert.equal(data.payments.find((payment) => payment.tenantId === oskar.id).paid, true);
+  assert.equal(data.payments.find((payment) => payment.tenantId === oliver.id).paid, true);
+  assert.equal(unlinkDuplicateTenantIds(repair.items, "leon@lokilyd.no").changed, false);
 });
 
 test("rental contacts, contracts, payments and room keys are sanitized", () => {
