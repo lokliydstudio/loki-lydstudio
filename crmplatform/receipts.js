@@ -31,9 +31,7 @@
   }
 
   function safeFilename(value) {
-    return String(value || "bilag.jpg").normalize("NFKD")
-      .replace(/[<>:"/\\|?*\u0000-\u001f]/g, "-")
-      .replace(/^\.+/, "").replace(/\s+/g, "-").replace(/-+/g, "-").slice(0, 180);
+    return window.LokiFilenames.safeFilename(value || "bilag.jpg", 180, "bilag");
   }
 
   function receiptId() {

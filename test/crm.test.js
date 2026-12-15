@@ -1064,6 +1064,7 @@ test("client ZIP creates a valid archive response", async () => {
 
 test("audio metadata must match a private CRM pathname and supported audio type", () => {
   const id = "track-123e4567-e89b-12d3-a456-426614174000";
+  assert.equal(audioPathname(id, "FØLA-NÅGE_DEMO.mp3"), `loki-crm/audio/${id}/FOLA-NAGE_DEMO.mp3`);
   const pathname = audioPathname(id, "Min miks.wav");
   assert.equal(pathname, `loki-crm/audio/${id}/Min-miks.wav`);
   const track = sanitizeTrack(

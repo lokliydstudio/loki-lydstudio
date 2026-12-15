@@ -1248,13 +1248,7 @@
   }
 
   function safeFilename(value) {
-    return String(value || "")
-      .normalize("NFKD")
-      .replace(/[<>:"/\\|?*]/g, "-")
-      .replace(/^\.+/, "")
-      .replace(/\s+/g, "-")
-      .replace(/-+/g, "-")
-      .slice(0, 180);
+    return window.LokiFilenames.safeFilename(value, 180, "fil");
   }
 
   function archiveSegment(value, fallback = "prosjekt") {
