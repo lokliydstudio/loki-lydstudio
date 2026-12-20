@@ -57,7 +57,16 @@ https://templatemo.com/tm-612-parallax-starter
 
         .camp-announcement-label {
             display: inline-flex;
-            align-items: center;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+        }
+
+        .camp-announcement-event {
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
         }
 
         .camp-announcement-action {
@@ -76,6 +85,11 @@ https://templatemo.com/tm-612-parallax-starter
                 padding: 11px 12px 11px 14px;
                 font-size: 0.72rem;
                 letter-spacing: 0.05em;
+            }
+
+            .camp-announcement-event {
+                font-size: 0.63rem;
+                line-height: 1.35;
             }
 
             .camp-announcement-action {
@@ -122,7 +136,10 @@ https://templatemo.com/tm-612-parallax-starter
         <div class="section-content">
 
             <a class="camp-announcement" href="https://docs.google.com/forms/d/e/1FAIpQLSf8hGVJe9oeP4GQarVpl-9EagVwY2OVVPrqzBVEVDP7vQNZZw/viewform" target="_blank" rel="noopener noreferrer" aria-label="Søk på Loki Songs låtskrivercamp 4.–6. mars 2027">
-                <span class="camp-announcement-label">SØKNADEN ER ÅPEN</span>
+                <span class="camp-announcement-label">
+                    <span>SØKNADEN ER ÅPEN</span>
+                    <span class="camp-announcement-event">LOKI SONGS · LÅTSKRIVERCAMP · 4.–6. MARS 2027</span>
+                </span>
                 <span class="camp-announcement-action">SØK NÅ <span aria-hidden="true">↗</span></span>
             </a>
             <h1 class="section-title hero-title">VELKOMMEN TIL LOKI LYDSTUDIO</h1>

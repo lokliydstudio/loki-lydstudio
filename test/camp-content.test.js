@@ -21,6 +21,7 @@ test("public homepages promote the open March 2027 application in each locale", 
   assert.match(norwegian, /<html lang="no">/);
   assert.match(norwegian, /class="camp-announcement"/);
   assert.match(norwegian, /SØKNADEN ER ÅPEN/);
+  assert.match(norwegian, /LOKI SONGS · LÅTSKRIVERCAMP · 4\.–6\. MARS 2027/);
   assert.doesNotMatch(norwegian, /<li><a href="\/loki-songs-camp\.html">LOKI NEW VOICES<\/a><\/li>/);
   assert.match(norwegian, /4\.–6\. mars 2027/);
   assert.match(norwegian, /Søknaden til Loki Songs låtskrivercamp 4\.–6\. mars 2027 er åpen\./);
@@ -34,6 +35,7 @@ test("public homepages promote the open March 2027 application in each locale", 
   assert.match(english, /<html lang="en">/);
   assert.match(english, /class="camp-announcement"/);
   assert.match(english, /APPLICATIONS OPEN/);
+  assert.match(english, /LOKI SONGS · SONGWRITING CAMP · 4–6 MARCH 2027/);
   assert.doesNotMatch(english, /<li><a href="\/en\/loki-songs-camp_en\.html">LOKI NEW VOICES<\/a><\/li>/);
   assert.match(english, /4–6 March 2027/);
   assert.match(english, /Applications for the Loki Songs songwriting camp on 4–6 March 2027 are open\./);
