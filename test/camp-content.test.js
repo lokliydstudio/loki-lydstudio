@@ -10,7 +10,7 @@ const publicCampPages = [
   "loki-songs-camp.html",
   "en/loki-songs-camp_en.html",
 ];
-const applicationUrl = "https://docs.google.com/forms/d/e/1FAIpQLSc1mYqAHxkRxuM3XNNFo9xzgqCd3k8figatZ0riwIV71vAb5Q/viewform?usp=publish-editor";
+const applicationUrl = "https://docs.google.com/forms/d/e/1FAIpQLSf8hGVJe9oeP4GQarVpl-9EagVwY2OVVPrqzBVEVDP7vQNZZw/viewform";
 
 function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), "utf8");
@@ -21,10 +21,11 @@ test("public homepages omit the top campaign promotion while retaining localized
   assert.match(norwegian, /<html lang="no">/);
   assert.doesNotMatch(norwegian, /class="camp-announcement"/);
   assert.doesNotMatch(norwegian, /<li><a href="\/loki-songs-camp\.html">LOKI NEW VOICES<\/a><\/li>/);
-  assert.match(norwegian, /4\.–6\. desember 2026/);
-  assert.match(norwegian, /Loki New Voices er fullbooket, og søknaden til campen 4\.–6\. desember 2026 er stengt\./);
+  assert.match(norwegian, /4\.–6\. mars 2027/);
+  assert.match(norwegian, /Søknaden til Loki Songs låtskrivercamp 4\.–6\. mars 2027 er åpen\./);
   assert.doesNotMatch(norwegian, /tredagers låtskrivercamp|for unge og fremadstormende/i);
-  assert.match(norwegian, /MELD INTERESSE FOR FREMTIDIGE CAMPER/);
+  assert.match(norwegian, /SØK NÅ/);
+  assert.ok(norwegian.includes(applicationUrl));
   assert.match(norwegian, /href="\/loki-songs-camp\.html"/);
   assert.doesNotMatch(norwegian, /Applications are now open for Loki New Voices|Søknaden er åpen/);
 
@@ -32,10 +33,11 @@ test("public homepages omit the top campaign promotion while retaining localized
   assert.match(english, /<html lang="en">/);
   assert.doesNotMatch(english, /class="camp-announcement"/);
   assert.doesNotMatch(english, /<li><a href="\/en\/loki-songs-camp_en\.html">LOKI NEW VOICES<\/a><\/li>/);
-  assert.match(english, /4–6 December 2026/);
-  assert.match(english, /Loki New Voices is fully booked, and applications for the 4–6 December 2026 camp are closed\./);
+  assert.match(english, /4–6 March 2027/);
+  assert.match(english, /Applications for the Loki Songs songwriting camp on 4–6 March 2027 are open\./);
   assert.doesNotMatch(english, /three-day songwriting camp|for emerging songwriters/i);
-  assert.match(english, /REGISTER INTEREST IN FUTURE CAMPS/);
+  assert.match(english, /APPLY NOW/);
+  assert.ok(english.includes(applicationUrl));
   assert.match(english, /href="\/en\/loki-songs-camp_en\.html"/);
   assert.doesNotMatch(english, /Søknaden til Loki New Voices er nå åpen|Applications are now open/);
 });
@@ -48,37 +50,37 @@ test("the completed September campaign is absent from all public camp pages", ()
   assert.doesNotMatch(html, /September 16[–-]20, 2026/i);
 });
 
-test("dedicated camp pages contain localized Loki New Voices information", () => {
+test("dedicated camp pages contain localized March 2027 information", () => {
   const norwegian = read("loki-songs-camp.html");
-  assert.match(norwegian, /<title>LOKI NEW VOICES \| LOKI LYDSTUDIO<\/title>/);
-  assert.match(norwegian, /<h1 class="section-title hero-title">LOKI NEW VOICES<\/h1>/);
-  assert.match(norwegian, /4\.–6\. DESEMBER 2026/);
+  assert.match(norwegian, /<title>LOKI SONGS – MARS 2027 \| LOKI LYDSTUDIO<\/title>/);
+  assert.match(norwegian, /<h1 class="section-title hero-title">LOKI SONGS – MARS 2027<\/h1>/);
+  assert.match(norwegian, /4\.–6\. MARS 2027/);
   assert.match(norwegian, /Skriv sammen/);
   assert.match(norwegian, /Utvikle deg/);
   assert.match(norwegian, /Bygg nettverk/);
-  assert.match(norwegian, /Søknaden er stengt, men campen går som planlagt/);
-  assert.match(norwegian, /MELD INTERESSE FOR FREMTIDIGE CAMPER/);
+  assert.match(norwegian, /Søknaden til Loki Songs låtskrivercamp 4\.–6\. mars 2027 er åpen/);
+  assert.match(norwegian, /SØK NÅ/);
   assert.doesNotMatch(norwegian, /tredagers|\bunge\b/i);
   assert.doesNotMatch(norwegian, /SONGWRITING CAMPS FOR EMERGING CREATIVES/);
 
   const english = read("en/loki-songs-camp_en.html");
-  assert.match(english, /<title>LOKI NEW VOICES \| LOKI LYDSTUDIO<\/title>/);
-  assert.match(english, /<h1 class="section-title hero-title">LOKI NEW VOICES<\/h1>/);
-  assert.match(english, /4–6 DECEMBER 2026/);
+  assert.match(english, /<title>LOKI SONGS – MARCH 2027 \| LOKI LYDSTUDIO<\/title>/);
+  assert.match(english, /<h1 class="section-title hero-title">LOKI SONGS – MARCH 2027<\/h1>/);
+  assert.match(english, /4–6 MARCH 2027/);
   assert.match(english, /Write together/);
   assert.match(english, /Develop your craft/);
   assert.match(english, /Build connections/);
-  assert.match(english, /Applications are closed, but the camp will take place as planned/);
-  assert.match(english, /REGISTER INTEREST IN FUTURE CAMPS/);
+  assert.match(english, /Applications for the Loki Songs songwriting camp on 4–6 March 2027 are open/);
+  assert.match(english, /APPLY NOW/);
   assert.doesNotMatch(english, /three-day|\bemerging\b/i);
   assert.doesNotMatch(english, /LÅTSKRIVERCAMPER FOR NYE TALENTER/);
 });
 
-test("all campaign pages remove the application link and offer future-camp contact", () => {
+test("all campaign pages publish the March application link", () => {
   for (const relativePath of publicCampPages) {
     const html = read(relativePath);
-    assert.doesNotMatch(html, /href="https:\/\/docs\.google\.com\/forms\//);
-    assert.ok(!html.includes(applicationUrl));
+    assert.ok(html.includes(applicationUrl));
+    assert.match(html, /target="_blank" rel="noopener noreferrer"/);
     assert.match(html, /href="mailto:camps@lokilyd\.no\?subject=/);
   }
 });
@@ -90,9 +92,9 @@ test("dedicated camp pages expose valid event metadata", () => {
     assert.ok(match);
     const event = JSON.parse(match[1]);
     assert.equal(event["@type"], "MusicEvent");
-    assert.equal(event.name, "Loki New Voices");
-    assert.equal(event.startDate, "2026-12-04");
-    assert.equal(event.endDate, "2026-12-06");
+    assert.equal(event.name, "Loki Songs – March 2027");
+    assert.equal(event.startDate, "2027-03-04");
+    assert.equal(event.endDate, "2027-03-06");
     assert.equal(event.location.address.streetAddress, "Frydenbølien 17");
   }
 });
