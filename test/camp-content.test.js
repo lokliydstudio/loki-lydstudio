@@ -16,10 +16,11 @@ function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), "utf8");
 }
 
-test("public homepages omit the top campaign promotion while retaining localized camp information", () => {
+test("public homepages promote the open March 2027 application in each locale", () => {
   const norwegian = read("index.html");
   assert.match(norwegian, /<html lang="no">/);
-  assert.doesNotMatch(norwegian, /class="camp-announcement"/);
+  assert.match(norwegian, /class="camp-announcement"/);
+  assert.match(norwegian, /SØKNADEN ER ÅPEN/);
   assert.doesNotMatch(norwegian, /<li><a href="\/loki-songs-camp\.html">LOKI NEW VOICES<\/a><\/li>/);
   assert.match(norwegian, /4\.–6\. mars 2027/);
   assert.match(norwegian, /Søknaden til Loki Songs låtskrivercamp 4\.–6\. mars 2027 er åpen\./);
@@ -31,7 +32,8 @@ test("public homepages omit the top campaign promotion while retaining localized
 
   const english = read("en/index.html");
   assert.match(english, /<html lang="en">/);
-  assert.doesNotMatch(english, /class="camp-announcement"/);
+  assert.match(english, /class="camp-announcement"/);
+  assert.match(english, /APPLICATIONS OPEN/);
   assert.doesNotMatch(english, /<li><a href="\/en\/loki-songs-camp_en\.html">LOKI NEW VOICES<\/a><\/li>/);
   assert.match(english, /4–6 March 2027/);
   assert.match(english, /Applications for the Loki Songs songwriting camp on 4–6 March 2027 are open\./);

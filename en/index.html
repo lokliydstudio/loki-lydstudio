@@ -25,16 +25,16 @@ https://templatemo.com/tm-612-parallax-starter
 -->
 
     <style>
-        /* Subtle announcement for the songwriting camp */
+        /* Prominent, compact announcement for the songwriting camp */
         .camp-announcement {
             display: inline-flex;
             align-items: center;
             gap: 12px;
             margin: 0 auto 24px;
             padding: 10px 12px 10px 16px;
-            border: 1px solid rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(217, 255, 83, 0.72);
             border-radius: 999px;
-            background: rgba(10, 10, 10, 0.48);
+            background: rgba(10, 10, 10, 0.7);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             color: #fff;
@@ -44,14 +44,20 @@ https://templatemo.com/tm-612-parallax-starter
             font-weight: 600;
             letter-spacing: 0.08em;
             text-transform: uppercase;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
             transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
         }
 
         .camp-announcement:hover,
         .camp-announcement:focus-visible {
-            background: rgba(255, 255, 255, 0.14);
-            border-color: rgba(255, 255, 255, 0.8);
+            background: rgba(18, 18, 18, 0.88);
+            border-color: #d9ff53;
             transform: translateY(-2px);
+        }
+
+        .camp-announcement:focus-visible {
+            outline: 2px solid #d9ff53;
+            outline-offset: 4px;
         }
 
         .camp-announcement-label {
@@ -64,14 +70,14 @@ https://templatemo.com/tm-612-parallax-starter
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: #fff;
-            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.16);
+            background: #d9ff53;
+            box-shadow: 0 0 0 4px rgba(217, 255, 83, 0.18);
         }
 
         .camp-announcement-action {
             padding: 6px 11px;
             border-radius: 999px;
-            background: #fff;
+            background: #d9ff53;
             color: #111;
             font-size: 0.78rem;
             white-space: nowrap;
@@ -127,6 +133,10 @@ https://templatemo.com/tm-612-parallax-starter
         <div class="parallax-overlay"></div>
         <div class="section-content">
 
+            <a class="camp-announcement" href="https://docs.google.com/forms/d/e/1FAIpQLSf8hGVJe9oeP4GQarVpl-9EagVwY2OVVPrqzBVEVDP7vQNZZw/viewform" target="_blank" rel="noopener noreferrer" aria-label="Apply for the Loki Songs songwriting camp, 4–6 March 2027">
+                <span class="camp-announcement-label"><span class="camp-announcement-dot" aria-hidden="true"></span>APPLICATIONS OPEN</span>
+                <span class="camp-announcement-action">APPLY NOW <span aria-hidden="true">↗</span></span>
+            </a>
             <h1 class="section-title hero-title">WELCOME TO LOKI LYDSTUDIO</h1>
             <p class="section-subtitle caps">WE BRING YOUR MUSIC TO LIFE</p>
             <div class="hero-actions" aria-label="Shortcuts">
