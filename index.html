@@ -24,12 +24,13 @@ https://templatemo.com/tm-612-parallax-starter
         .camp-announcement {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
+            gap: 18px;
             margin: 0 auto 24px;
-            padding: 10px 12px 10px 16px;
-            border: 1px solid rgba(217, 255, 83, 0.72);
-            border-radius: 999px;
-            background: rgba(10, 10, 10, 0.7);
+            padding: 12px 14px 12px 16px;
+            border: 0;
+            border-left: 2px solid #c9ad7a;
+            border-radius: 0;
+            background: rgba(10, 10, 10, 0.62);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             color: #fff;
@@ -39,41 +40,32 @@ https://templatemo.com/tm-612-parallax-starter
             font-weight: 600;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
-            transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+            box-shadow: none;
+            transition: background 0.25s ease, transform 0.25s ease;
         }
 
         .camp-announcement:hover,
         .camp-announcement:focus-visible {
-            background: rgba(18, 18, 18, 0.88);
-            border-color: #d9ff53;
-            transform: translateY(-2px);
+            background: rgba(18, 18, 18, 0.82);
+            transform: translateY(-1px);
         }
 
         .camp-announcement:focus-visible {
-            outline: 2px solid #d9ff53;
+            outline: 2px solid #c9ad7a;
             outline-offset: 4px;
         }
 
         .camp-announcement-label {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-        }
-
-        .camp-announcement-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #d9ff53;
-            box-shadow: 0 0 0 4px rgba(217, 255, 83, 0.18);
         }
 
         .camp-announcement-action {
-            padding: 6px 11px;
-            border-radius: 999px;
-            background: #d9ff53;
-            color: #111;
+            padding: 2px 0;
+            border-bottom: 1px solid currentColor;
+            border-radius: 0;
+            background: transparent;
+            color: #d8bf91;
             font-size: 0.78rem;
             white-space: nowrap;
         }
@@ -81,13 +73,13 @@ https://templatemo.com/tm-612-parallax-starter
         @media (max-width: 600px) {
             .camp-announcement {
                 gap: 9px;
-                padding-left: 13px;
+                padding: 11px 12px 11px 14px;
                 font-size: 0.72rem;
                 letter-spacing: 0.05em;
             }
 
             .camp-announcement-action {
-                padding: 5px 9px;
+                padding: 2px 0;
                 font-size: 0.7rem;
             }
         }
@@ -130,7 +122,7 @@ https://templatemo.com/tm-612-parallax-starter
         <div class="section-content">
 
             <a class="camp-announcement" href="https://docs.google.com/forms/d/e/1FAIpQLSf8hGVJe9oeP4GQarVpl-9EagVwY2OVVPrqzBVEVDP7vQNZZw/viewform" target="_blank" rel="noopener noreferrer" aria-label="Søk på Loki Songs låtskrivercamp 4.–6. mars 2027">
-                <span class="camp-announcement-label"><span class="camp-announcement-dot" aria-hidden="true"></span>SØKNADEN ER ÅPEN</span>
+                <span class="camp-announcement-label">SØKNADEN ER ÅPEN</span>
                 <span class="camp-announcement-action">SØK NÅ <span aria-hidden="true">↗</span></span>
             </a>
             <h1 class="section-title hero-title">VELKOMMEN TIL LOKI LYDSTUDIO</h1>
